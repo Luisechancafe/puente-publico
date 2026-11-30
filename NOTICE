@@ -1,0 +1,62 @@
+Puente
+Copyright 2026 Los autores de Puente
+
+Este producto se distribuye con la licencia Apache License 2.0 (ver LICENSE), salvo las partes que se indican
+abajo, que conservan su propia licencia.
+
+------------------------------------------------------------------------------------------------------------
+1. Partes adaptadas de Suparagent (Apache License 2.0)
+------------------------------------------------------------------------------------------------------------
+
+Este repositorio incluye partes adaptadas de Suparagent (https://github.com/Anil-matcha/suparagent),
+Copyright de los autores de Suparagent, con licencia Apache License 2.0. Copia consultada: commit
+3512dc083d0319b984aad823d879fd791d50ce9c. En ese commit, el LICENSE de Suparagent no nombra a ningún titular
+(deja sin rellenar «Copyright [yyyy] [name of copyright owner]») y no hay fichero NOTICE que reproducir.
+
+Los ficheros mac/candado.mjs, mac/candado-hook.mjs y mac/vigia.mjs son obras derivadas y han sido MODIFICADOS
+respecto al original: reescritos en JavaScript y cambiados para Puente. Según nuestro conocimiento, no se ha
+copiado ningún fichero entero. Cada fichero lo dice también en su cabecera. Cambios:
+
+  mac/candado.mjs
+    - Adaptado de backend/app/services/safety_floor.py: leer una orden de shell partida por operadores, quitar los
+      envoltorios (env, timeout, nohup…) y tratar lo que no se puede leer como «no claro».
+      Cambios: reescrito en JavaScript; otra tabla de reglas (libre / con cara / prohibido); sigue guiones de shell y
+      guiones de package.json; mira rutas resueltas.
+    - Adaptado de backend/app/services/agent_memory.py (redact_secrets): las formas de claves conocidas y el patrón
+      «NOMBRE=valor». Cambios: se añaden claves de Supabase, Stripe (whsec_), Cloudflare, Resend y Brevo, y el patrón
+      «nombre: valor» solo tapa valores que parecen una clave (para no estropear código).
+    - Adaptado de backend/app/services/approval_allowlist.py: una aprobación vale para la orden exacta, letra por
+      letra. Cambios: aquí es de un solo uso, caduca y viaja firmada desde el buzón.
+
+  mac/candado-hook.mjs
+    - Adaptado de backend/app/services/decision_log.py: diario de decisiones, una línea por decisión, sin la entrada
+      completa y con las claves quitadas, en ficheros solo del usuario (0600).
+      Cambios: un fichero por día (no por mes), campos propios del Puente (equipo, sesión, encargo, deshacer).
+
+  mac/vigia.mjs
+    - Adaptado de backend/app/services/sentinel.py: reglas retry_loop, repeated_denial, tool_error y normalización
+      de errores. Cambios: reescrito en JavaScript y sin base de datos.
+
+------------------------------------------------------------------------------------------------------------
+2. Plantilla de Cloudflare (MIT)
+------------------------------------------------------------------------------------------------------------
+
+La carpeta worker/ es una obra derivada de la plantilla oficial de Cloudflare «remote-mcp-github-oauth»
+(https://github.com/cloudflare/ai/tree/34a8f4c00c0871883215a7114e9a7f3e7747ee1b/demos/remote-mcp-github-oauth),
+Copyright (c) 2025 Cloudflare, Inc., con licencia MIT. Se conserva su aviso y el texto de esa licencia en
+worker/LICENSE; el origen de la plantilla está en worker/TEMPLATE.md.
+
+------------------------------------------------------------------------------------------------------------
+3. Fuentes tipográficas
+------------------------------------------------------------------------------------------------------------
+
+app/publico/fuentes/newsreader.woff2: fuente Newsreader, Copyright 2020 The Newsreader Project Authors
+(http://github.com/productiontype/Newsreader), subconjunto latino, con licencia SIL Open Font License 1.1.
+Aviso de copyright y texto completo de la licencia en app/publico/fuentes/OFL.txt.
+
+------------------------------------------------------------------------------------------------------------
+4. Dependencias
+------------------------------------------------------------------------------------------------------------
+
+Las dependencias de npm (worker/package.json) no se incluyen en este repositorio; cada una trae su propia licencia
+al instalarse.

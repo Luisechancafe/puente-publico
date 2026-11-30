@@ -1,0 +1,12 @@
+{
+  "name": "puente-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Puente · app web instalable (PWA) para iPhone y Mac. Enseña lo que espera tu permiso y lo aprueba con Face ID / Touch ID.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node servidor.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

@@ -1,0 +1,24 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+.env.*
+*.local.json
+_prueba/
+_logs/
+.DS_Store
+# Configuración de cada persona: nunca al repo
+config.json
+terminal.json
+llaves.json
+push.json
+.claude/
+# Por si acaso: claves y registros
+*.log
+*.pem
+*.p8
+.dev.vars.*
+!.dev.vars.example
+decisiones.jsonl
+avisar.secreto
+codigo-emparejar.txt

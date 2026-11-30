@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E0E0F">
+<meta name="color-scheme" content="dark light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Puente">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/estrella-180.png">
+<link rel="icon" href="/estrella-180.png" type="image/png">
+<script src="/tema.js"></script>
+<link rel="stylesheet" href="/estilos.css">
+<title>Puente</title>
+</head>
+<body>
+<!-- Iconos: un solo trazo, 24×24, redondos. Cada estado lleva SIEMPRE icono y palabra. -->
+<svg class="simbolos" width="0" height="0" aria-hidden="true">
+  <symbol id="i-pendientes" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 9l3 3-3 3"/><path d="M12 15h5"/></symbol>
+  <symbol id="i-avisos" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+  <symbol id="i-ajustes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-encargos" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-recargar" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.5 4.5v4h-4"/></symbol>
+  <symbol id="i-bien" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16.2 9.5"/></symbol>
+  <symbol id="i-atento" viewBox="0 0 24 24"><path d="M10.3 4.3a2 2 0 0 1 3.4 0l7.4 12.8a2 2 0 0 1-1.7 3H4.6a2 2 0 0 1-1.7-3z"/><path d="M12 9.5v4M12 16.8v.2"/></symbol>
+  <symbol id="i-mal" viewBox="0 0 24 24"><path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3z"/><path d="m9.2 9.2 5.6 5.6M14.8 9.2l-5.6 5.6"/></symbol>
+  <symbol id="i-callada" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/><path d="M15 4h4l-4 4.5h4"/></symbol>
+  <symbol id="i-tuyo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-faceid" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1M15 9.5v1M12 9.5v3.5h-1M9.5 15.5a3.5 3.5 0 0 0 5 0"/></symbol>
+  <symbol id="i-flecha" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+</svg>
+
+<div class="marco">
+  <header class="cabecera">
+    <a class="marca" href="#/hoy" aria-label="Ir al inicio">
+      <svg class="estrella" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.02l-5.88 3.09 1.12-6.55L2.48 8.92l6.58-.96z"/></svg>
+      <span class="nombre">Puente</span>
+    </a>
+    <a class="boton-ajustes" href="#/ajustes" id="enlace-ajustes" aria-label="Ajustes"><svg aria-hidden="true"><use href="#i-ajustes"/></svg></a>
+  </header>
+  <p id="conexion" class="conexion" role="status" aria-live="polite" hidden></p>
+
+  <nav class="pestanas" id="barra" aria-label="Secciones"></nav>
+
+  <main id="vista" class="vista" tabindex="-1" aria-live="polite">
+    <div class="cargando" aria-label="Cargando"><span></span><span></span><span></span></div>
+  </main>
+</div>
+
+<div id="mas-velo" class="mas-velo" hidden></div>
+<section id="mas" class="mas" role="dialog" aria-modal="true" aria-labelledby="mas-titulo" hidden>
+  <span class="mas-asa" aria-hidden="true"></span>
+  <div class="mas-cabeza"><h2 id="mas-titulo">Más</h2><button id="mas-cerrar" class="mas-cerrar" type="button">Cerrar</button></div>
+  <div id="mas-rejilla" class="mas-rejilla"></div>
+  <p class="mas-nota" id="mas-nota">Mantén pulsado un botón para pasarlo a la barra de abajo.</p>
+  <button id="mas-reset" class="mas-reset" type="button" hidden>Volver a la barra de antes</button>
+</section>
+
+<div id="velo" class="velo" hidden></div>
+<section id="hoja" class="hoja" role="dialog" aria-modal="true" aria-labelledby="hoja-titulo" hidden>
+  <div class="hoja-asa" id="hoja-asa"><span aria-hidden="true"></span></div>
+  <button id="hoja-cerrar" class="hoja-cerrar" type="button" aria-label="Cerrar"><svg aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+  <div id="hoja-cuerpo" class="hoja-cuerpo"></div>
+</section>
+<div id="tira" class="tira" aria-hidden="true"><svg><use href="#i-recargar"/></svg></div>
+<p id="tostada" class="tostada" role="status" aria-live="polite" hidden></p>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

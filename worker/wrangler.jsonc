@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "puente",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-03",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "ALLOWED_GITHUB_LOGIN": "TU-USUARIO-GITHUB",
+    "MCP_RESOURCE": "https://puente.tu-subdominio.workers.dev/mcp",
+    // Candado por acción (25/11/2026). "niveles" (o "accion") = la cola solo frena lo estructural
+    // (proyecto de PROYECTOS_CARA, proyecto que no se sabe, sin rama propia) y el Mac frena cada acción; "apagado" = igual en la cola y el Mac
+    // deja pasar lo que pediría la cara; "si" = total (todo espera el «Mándalo»); "no" = abierto.
+    // Lo que se elija en la app (POST /app/accion {accion: "candado"}) manda sobre esto. Y sobre todo manda el
+    // interruptor de emergencia: `zsh scripts/candado-total.sh si` (secreto CANDADO_TOTAL=si).
+    "CANDADO": "niveles",
+    // Proyectos (o sesiones) que SIEMPRE piden la cara (el «Mándalo» con Face ID), separados por comas. Vacío = ninguno.
+    "PROYECTOS_CARA": ""
+  },
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "PON-AQUI-EL-ID-DE-TU-KV" }],
+  "durable_objects": {
+    "bindings": [
+      { "name": "MCP_OBJECT", "class_name": "PuenteMCP" },
+      { "name": "BUZON", "class_name": "Buzon" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PuenteMCP", "Buzon"] }],
+  "dev": { "port": 8788 },
+  "observability": { "enabled": true },
+  "secrets": {
+    "required": ["GITHUB_CLIENT_ID", "GITHUB_CLIENT_SECRET", "COOKIE_ENCRYPTION_KEY", "FIRMA_PRIVADA", "EQUIPOS"]
+  }
+}

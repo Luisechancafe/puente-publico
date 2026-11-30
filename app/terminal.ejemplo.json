@@ -1,0 +1,12 @@
+{
+  "_como": "Copia este fichero a <carpeta de la app>/terminal.json (por defecto ~/.puente-app/terminal.json) y rellena las tres listas para ENCENDER el terminal. Sin ese fichero, o con «logins» o «llaves» vacías, el terminal está apagado. Pasos en README.md.",
+  "_equipos": "Cada equipo: «local» = el Mac donde corre la app, o «ssh usuario@nombre» (la «ssh » del principio es opcional). Usa nombres de Tailscale, no IP sueltas.",
+  "_logins": "Cuentas de Tailscale que pueden abrir el terminal (la tuya). Obligatorio.",
+  "_llaves": "Ids de las llaves de Face ID / Touch ID que pueden abrir el terminal. Se copian a mano, con el Mac delante, de ~/.puente-app/app/llaves.json (herramientas/ver-llaves.mjs los lista). El texto de relleno de abajo no vale como llave: hasta que pongas una de verdad, el terminal sigue apagado.",
+  "equipos": {
+    "mac-casa": "local",
+    "portatil": "ssh tu-usuario@tu-portatil"
+  },
+  "logins": ["tu@ejemplo.com"],
+  "llaves": ["«pega aquí el id de tu llave»"]
+}

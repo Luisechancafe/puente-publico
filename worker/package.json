@@ -1,0 +1,28 @@
+{
+  "name": "puente",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "WRANGLER_LOG_PATH=.wrangler/logs vitest run",
+    "type-check": "tsc --noEmit",
+    "claves": "node scripts/claves.mjs"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.2.4",
+    "agents": "0.29.0",
+    "hono": "^4.12.27",
+    "octokit": "^5.0.5",
+    "zod": "^4.4.3",
+    "@modelcontextprotocol/sdk": "1.32.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261103.1",
+    "typescript": "6.0.3",
+    "wrangler": "^4.105.0",
+    "vitest": "^4.1.0",
+    "@types/node": "^24.0.0",
+    "@cloudflare/vitest-plugin": "^1.5.1"
+  },
+  "type": "module"
+}

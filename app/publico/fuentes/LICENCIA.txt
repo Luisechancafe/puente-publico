@@ -1,0 +1,4 @@
+newsreader.woff2: fuente Newsreader, Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader),
+con licencia SIL Open Font License 1.1. El aviso de copyright y el texto completo de la licencia están en OFL.txt, en esta carpeta.
+Es un subconjunto latino, variable, de la fuente original (versión modificada; la fuente no declara ningún «Reserved Font Name»).
+Va dentro de la app porque la política de seguridad (CSP) no deja cargar fuentes de fuera. No se vende por separado.

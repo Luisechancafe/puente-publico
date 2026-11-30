@@ -1,0 +1,65 @@
+{
+  "_como_usarlo": "Copia este fichero a ~/.config/puente/config.json (lo hace instalar.sh) y rellena equipo, url, llave, clave_publica y la carpeta de cada proyecto (instalar.sh te dice qué falta). Las claves que empiezan por «_como» son solo explicaciones: el programa las ignora, puedes borrarlas.",
+
+  "equipo": "mac-1",
+  "_como_equipo": "Nombre de este Mac en el Puente. Tiene que ser el mismo que pusiste en la variable EQUIPOS del Worker (por ejemplo mac-casa o portatil).",
+
+  "url": "https://puente.TU-SUBDOMINIO.workers.dev",
+  "_como_url": "Dirección de tu Worker (el que desplegaste con la carpeta worker). No lleva barra al final.",
+
+  "llave": "PEGA AQUÍ LA LLAVE DE ESTE EQUIPO",
+  "_como_llave": "La llave que imprime «node worker/scripts/claves.mjs <equipo>» (la de 32 bytes, no su SHA-256). Es secreta: no la pegues en chats.",
+
+  "clave_publica": "PEGA AQUÍ LA CLAVE PÚBLICA DEL CONECTOR",
+  "_como_clave_publica": "La clave pública de firma que imprime el mismo script. Con ella este Mac comprueba que cada encargo viene de tu Worker y nadie lo ha cambiado.",
+
+  "intervalo_s": 10,
+  "_como_intervalo_s": "Cada cuántos segundos mira si hay encargos nuevos.",
+
+  "claude": "/Users/x/.local/bin/claude",
+  "_como_claude": "Ruta de Claude Code en este Mac. Si la quitas, se usa ~/.local/bin/claude.",
+
+  "proyectos": {
+    "proyecto-a": {
+      "carpeta": "/Users/x/Proyectos-git/proyecto-a",
+      "informes": [],
+      "mcp": []
+    }
+  },
+  "_como_proyectos": "Los proyectos donde pueden trabajar las sesiones. La clave («proyecto-a») es el nombre que usarás al mandar un encargo; «carpeta» es el repositorio git. Opcional: «informes» = carpetas extra donde ESE proyecto puede escribir; «mcp» = ficheros de conectores MCP que se le dan.",
+
+  "carpetas_extra": [],
+  "_como_carpetas_extra": "Carpetas donde TODAS las sesiones pueden escribir, además de su propia carpeta de trabajo y las temporales. Por ejemplo [\"~/Documentos/informes\"] («~/» es tu carpeta personal). Vacío = solo su carpeta. CUIDADO: si pones \"/\" abres todo el disco, y si pones \"~\" toda tu carpeta personal; pon carpetas concretas. Las capturas del navegador van siempre a ~/Capturas-puente.",
+
+  "carpeta_informes": null,
+  "_como_carpeta_informes": "Opcional. Una carpeta con una subcarpeta por proyecto (con el mismo nombre que el proyecto) y dentro otra llamada «informes»; cada sesión puede escribir en la de su proyecto. Si un encargo pide un informe y ahí no aparece ninguno nuevo, el Puente lo marca como «falta». Sin esto, no se comprueba.",
+
+  "carpeta_worktrees": null,
+  "_como_carpeta_worktrees": "Opcional. Dónde se crean las carpetas de trabajo de cada sesión (una por encargo). Sin esto: ~/Proyectos-git.",
+
+  "avisos_ntfy": null,
+  "_como_avisos_ntfy": "Opcional. Dirección de ntfy para recibir avisos en el móvil, por ejemplo https://TU-SERVIDOR-NTFY/un-nombre-largo-y-dificil-de-adivinar. La usa el vigilante (instalar-vigilante.sh). También vale la variable PUENTE_NTFY. Sin esto, el vigilante no manda nada al móvil.",
+
+  "avisar": null,
+  "_como_avisar": "Opcional. Orden (como lista de textos, sin shell) que se ejecuta para avisar a tus dispositivos; se le añaden título y texto. Si la app del Puente está en otro Mac: [\"ssh\", \"usuario@mac-casa\", \"/ruta/a/node\", \"<carpeta de la app>/herramientas/avisar.mjs\"].",
+
+  "conectores_libres": {},
+  "_como_conectores_libres": "Opcional. Herramientas de conectores (MCP) que pasan sin pedir tu cara, una a una: {\"nombre-del-conector\": [\"herramienta-1\", \"herramienta-2\"]}. Vacío = ninguna de fuera pasa sola.",
+
+  "jaula_llavero": false,
+  "_como_jaula_llavero": "Pon true solo si necesitas que las órdenes usen el Llavero de macOS (por ejemplo para que «gh pr create» abra una petición de cambios). Apagado es lo más seguro.",
+
+  "jaula_escribir": [],
+  "_como_jaula_escribir": "Opcional. Carpetas extra donde las órdenes (Bash) pueden escribir dentro de la jaula, además de las permitidas.",
+
+  "reglas_cierre": { "handoff": false, "notion": false, "revision_ayudantes": false },
+  "_como_reglas_cierre": "Opcional. Comprobaciones extra al acabar cada encargo, todas apagadas. handoff: true = si cambia código, exige que toque el fichero HANDOFF.md de la rama. notion: true = si la sesión tenía un conector de Notion y no lo usó, lo marca como «falta». revision_ayudantes: true = pide a la sesión que revise su trabajo con ayudantes antes de darlo por hecho (puede acabar en «duda» si no pasa la revisión). El aviso de informe de carpeta_informes va aparte.",
+
+  "gitleaks": null,
+  "_como_gitleaks": "Opcional. Ruta del programa gitleaks, que mira si un commit lleva claves antes de subirlo. Sin esto se busca en /opt/homebrew/bin y /usr/local/bin.",
+
+  "candado_accion": true,
+  "guardian_claves": true,
+  "jaula": true,
+  "_como_candado": "Las tres protecciones de seguridad, encendidas. Mejor no las apagues: candado_accion frena lo peligroso hasta que lo apruebes, guardian_claves impide que una sesión lea o suba claves, jaula impide escribir fuera de las carpetas permitidas."
+}

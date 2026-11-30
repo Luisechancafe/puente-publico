@@ -1,0 +1,17 @@
+{
+  "name": "Puente",
+  "short_name": "Puente",
+  "description": "Lo que te toca hoy, de un vistazo. Aprueba con Face ID o Touch ID.",
+  "lang": "es-ES",
+  "id": "/",
+  "start_url": "/#/hoy",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0E0E0F",
+  "theme_color": "#0E0E0F",
+  "icons": [
+    { "src": "/estrella-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/estrella-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
